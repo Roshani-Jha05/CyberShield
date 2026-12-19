@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberShield – Password Strength Checker & Suggester</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🛡️ CyberShield</h1>
+  <p>Password Strength Checker &amp; Suggester &mdash; everything runs in your browser. Nothing is ever sent or stored.</p>
+</header>
+<main>
+  <section class="card" id="checker">
+    <h2>1. Check your password</h2>
+    <div class="input-row">
+      <input type="password" id="pw" placeholder="Type a password to analyse" autocomplete="off" spellcheck="false">
+      <button id="toggle" type="button">Show</button>
+    </div>
+    <div class="meter"><div id="bar"></div></div>
+    <div class="summary"><strong id="label">Enter a password</strong><span id="score">Score: 0/100</span></div>
+    <div class="stats">
+      <div><small>Length</small><b id="s-len">0</b></div>
+      <div><small>Entropy</small><b id="s-ent">0 bits</b></div>
+      <div><small>Time to crack*</small><b id="s-time">–</b></div>
+    </div>
+    <ul id="checks" class="checks"></ul>
+    <h3>Suggestions to improve</h3>
+    <ul id="tips" class="tips"><li>Start typing to receive suggestions.</li></ul>
+    <p class="note">*Estimated for an offline attack at 10 billion guesses per second.</p>
+  </section>
+
+  <section class="card" id="generator">
+    <h2>2. Generate a strong password</h2>
+    <div class="opts">
+      <label>Length: <b id="lenval">16</b><input type="range" id="len" min="8" max="40" value="16"></label>
+      <label><input type="checkbox" id="o-up" checked> A-Z</label>
+      <label><input type="checkbox" id="o-lo" checked> a-z</label>
+      <label><input type="checkbox" id="o-di" checked> 0-9</label>
+      <label><input type="checkbox" id="o-sy" checked> !@#$</label>
+    </div>
+    <div class="input-row">
+      <input type="text" id="gen" readonly placeholder="Click Generate">
+      <button id="copy" type="button">Copy</button>
+    </div>
+    <div class="btns">
+      <button id="btn-gen" type="button" class="primary">Generate password</button>
+      <button id="btn-phrase" type="button">Generate passphrase</button>
+      <button id="btn-use" type="button">Test this password ↑</button>
+    </div>
+  </section>
+
+  <section class="card" id="improve">
+    <h2>3. Smart improvement of your password</h2>
+    <p>Turns your own password into a stronger one that you can still remember.</p>
+    <div class="input-row"><input type="text" id="improved" readonly placeholder="Type a password above, then click Improve"></div>
+    <div class="btns"><button id="btn-improve" type="button" class="primary">Improve my password</button></div>
+  </section>
+
+  <section class="card" id="history">
+    <h2>4. Analysis log (strength data only)</h2>
+    <p class="note">Passwords are never logged. Only length, score and rating are saved in this browser.</p>
+    <table><thead><tr><th>#</th><th>Time</th><th>Length</th><th>Score</th><th>Rating</th></tr></thead><tbody id="log"></tbody></table>
+    <button id="clear" type="button">Clear log</button>
+  </section>
+
+  <section class="card" id="awareness">
+    <h2>Password safety tips</h2>
+    <ul class="tips">
+      <li>Use at least 12–16 characters; length matters more than complexity.</li>
+      <li>Never reuse a password across sites. Use a password manager.</li>
+      <li>Avoid names, birthdays, keyboard patterns and common words.</li>
+      <li>Turn on two-factor authentication (2FA) wherever possible.</li>
+      <li>Change a password immediately if a site reports a breach.</li>
+    </ul>
+  </section>
+</main>
+<footer>CyberShield &copy; 2026 &middot; Cyber Security</footer>
+<script src="script.js"></script>
+</body>
+</html>
